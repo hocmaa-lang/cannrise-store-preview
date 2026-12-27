@@ -209,14 +209,14 @@ function page({ title, desc, depth, body }) {
 <div class="bar">Free US shipping on $99+ or 4+ coco packs<span class="hide-s"> · otherwise a flat $5.99</span></div>
 <header class="hd"><div class="wrap hd-in">
 <a href="${up}index.html" class="logo" aria-label="Cannrise home"><img src="${up}f/logo_word-661.webp" alt="Cannrise" width="140" height="37"></a>
-<nav class="nav" aria-label="Shop"><a href="${up}index.html#bags">Grow bags</a><a href="${up}index.html#ties">Plant ties</a><a href="${up}index.html#risers">Risers</a><a href="${up}index.html#kits">Kits</a></nav>
+<nav class="nav" aria-label="Shop"><a href="${up}index.html#bags">Grow bags</a><a href="${up}index.html#ties">Plant ties</a><a href="${up}index.html#risers">Risers</a><a href="${up}index.html#kits">Kits</a><a href="${up}about.html">About</a></nav>
 <button class="cart-btn" data-open-cart aria-label="Open cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 12H6.2L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-count>0</b></button>
 </div></header>
 <main>${body}</main>
 <footer class="ft"><div class="wrap ft-in">
 <div><img src="${up}f/logo_word-661.webp" alt="Cannrise" width="120" height="31" loading="lazy" class="ft-logo"><p>Thinking green since day one. Grow bags, plant ties and risers for small-space gardens.</p></div>
 <div><b>Shop</b><a href="${up}p/coco-grow-bags.html">Coco grow bags</a><a href="${up}p/anchor-plant-ties.html">Plant ties</a><a href="${up}p/plant-riser.html">Plant risers</a><a href="${up}index.html#kits">Garden kits</a></div>
-<div><b>Help</b><a href="${SHOP}/pages/faqs">FAQs</a><a href="${SHOP}/policies/shipping-policy">Shipping</a><a href="${SHOP}/policies/refund-policy">30-day returns</a><a href="mailto:support@cannrise.com">support@cannrise.com</a></div>
+<div><b>Help</b><a href="${up}about.html">About us</a><a href="${SHOP}/pages/faqs">FAQs</a><a href="${SHOP}/policies/shipping-policy">Shipping</a><a href="${SHOP}/policies/refund-policy">30-day returns</a><a href="mailto:support@cannrise.com">support@cannrise.com</a></div>
 </div><p class="wrap fine">Concept preview, not the live store. Checkout buttons open the real Cannrise cart. Ratings shown are from verified marketplace buyers.</p></footer>
 <aside class="drawer" aria-label="Cart" hidden><div class="dr-in"><div class="dr-hd"><b>Your cart</b><button data-close-cart aria-label="Close">✕</button></div>
 <div class="ship" data-ship></div><div class="lines" data-lines></div>
@@ -279,6 +279,12 @@ ${realStrip(base)}
 <div><b>${stars([4.6, 107])}</b>Anchor plant ties</div><div><b>${stars([4.4, 203])}</b>Plant risers</div>
 <div><b>30-day returns</b>Not happy? Send it back.</div><div><b>Real people</b>support@cannrise.com</div></div></section>
 
+<section class="wrap sec about-t" aria-labelledby="ab-h">
+<div class="about-img">${img('P_about_gh', { base, sizes: '(min-width:900px) 50vw, 100vw', alt: 'A parent and child checking seedlings on plant risers in a greenhouse' })}</div>
+<div class="about-copy"><p class="eyebrow">About Cannrise</p><h2 id="ab-h" class="h2">Growing better starts with better tools.</h2>
+<p>Cannrise started with a simple frustration: home gardeners were stuck choosing between flimsy consumer-grade tools that fall apart in a season, or professional agricultural equipment they had no real way to access. We decided to close that gap.</p>
+<a class="btn btn-o" href="about.html">Our story</a></div></section>
+
 <section class="wrap sec faq-wrap"><div><h2 class="h2">Questions, answered</h2>
 <details><summary>Do I need soil or a pot?</summary><p>No. Each grow bag is the pot and comes pre-filled with coco coir. Just add water.</p></details>
 <details><summary>How much is shipping?</summary><p>A flat $5.99 anywhere in the US. Free on orders of $99+ or 4+ packs of coco grow bags.</p></details>
@@ -332,7 +338,35 @@ P.forEach(p => p.variants.forEach(v => {
 }));
 const JS = fs.readFileSync(path.join(__dirname, 'src.js'), 'utf8').replace('__VARS__', JSON.stringify(VAR)).replace('__SHOP__', SHOP);
 
+
+// ---------- about page (text from live /pages/about-us, 8-Nov-2026) ----------
+function about() {
+  const base = '../wow/assets/img/';
+  const body = `
+<section class="ab-hero"><div class="wrap ab-hero-in"><div><p class="eyebrow">About Cannrise</p><h1>Growing better starts with better tools.</h1>
+<p class="lead">Cannrise started with a simple frustration: home gardeners were stuck choosing between flimsy consumer-grade tools that fall apart in a season, or professional agricultural equipment they had no real way to access. We decided to close that gap.</p></div>
+<div class="ab-hero-img">${img('P_about_gh', { base, eager: true, sizes: '(min-width:900px) 50vw, 100vw', alt: 'A parent and child checking seedlings on plant risers in a greenhouse', w: 960, h: 640 })}</div></div></section>
+
+<section class="wrap sec ab-cols">
+<div><span class="ab-n">01</span><h2>We set the standard first</h2><p>Rather than manufacturing products ourselves, we focus on understanding what serious home growers actually need, and then finding manufacturers around the world who already build products to that standard.</p></div>
+<div><span class="ab-n">02</span><h2>Professional quality, made for home growers</h2><p>Our products are sourced from experienced manufacturers with backgrounds in professional growing and agricultural equipment. Our rubber plant ties come from a supplier in Spain with years of experience engineering UV-protected, weatherproof anchoring for professional growers.</p></div>
+<div><span class="ab-n">03</span><h2>Built for real seasons</h2><p>We look for durable materials, practical designs, and products built to withstand real growing seasons, not simply look good in a product photo. We choose kraft packaging and minimal plastic wherever possible, because better growing shouldn’t have to mean unnecessary waste.</p></div>
+</section>
+
+<section class="band-dark"><div class="wrap sec ab-quote"><p class="eyebrow" style="color:var(--lime)">Made for real growing</p>
+<blockquote>Gardening is about more than plants. It’s about stepping away from screens, getting your hands in the soil, and sharing that with the people around you.</blockquote>
+<p>Whether you’re growing alone or teaching your kids where food and plants come from, that time is worth investing in. That’s why we create and source gear you can depend on season after season.</p></div></section>
+
+<section class="wrap sec ab-split">
+<div>${img('L_gh_wide', { base, sizes: '(min-width:900px) 50vw, 100vw', alt: 'Seedlings on plant risers in a greenhouse' })}</div>
+<div><h2 class="h2">Thinking Green</h2><p>For Cannrise, Thinking Green means bringing two things together: professional-grade equipment and the personal satisfaction of growing something yourself.</p>
+<div class="cta"><a class="btn btn-lg" href="index.html#kits">Shop garden kits</a><a class="btn btn-lg btn-o" href="mailto:support@cannrise.com">Talk to us</a></div></div>
+</section>`;
+  return page({ title: 'About Cannrise · Thinking Green', desc: 'Cannrise brings professional-grade growing gear to home gardeners.', depth: 0, body });
+}
+
 fs.writeFileSync(path.join(__dirname, 'index.html'), home());
+fs.writeFileSync(path.join(__dirname, 'about.html'), about());
 P.forEach(p => fs.writeFileSync(path.join(__dirname, 'p', p.slug + '.html'), pdp(p)));
 fs.writeFileSync(path.join(__dirname, 'c.js'), JS);
 console.log('built', 1 + P.length, 'pages; css', CSS.length, 'bytes; js', JS.length, 'bytes');
