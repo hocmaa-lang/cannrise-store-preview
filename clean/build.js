@@ -280,7 +280,7 @@ ${realStrip(base)}
 <div><b>30-day returns</b>Not happy? Send it back.</div><div><b>Real people</b>support@cannrise.com</div></div></section>
 
 <section class="wrap sec about-t" aria-labelledby="ab-h">
-<div class="about-img">${img('P_about_gh', { base, sizes: '(min-width:900px) 50vw, 100vw', alt: 'A parent and child checking seedlings on plant risers in a greenhouse' })}</div>
+<div class="about-img">${img('P_about_ido', { base, sizes: '(min-width:900px) 50vw, 100vw', alt: 'Ido Livne of Cannrise tying up a young tree at the nursery' })}</div>
 <div class="about-copy"><p class="eyebrow">About Cannrise</p><h2 id="ab-h" class="h2">Growing better starts with better tools.</h2>
 <p>Cannrise started with a simple frustration: home gardeners were stuck choosing between flimsy consumer-grade tools that fall apart in a season, or professional agricultural equipment they had no real way to access. We decided to close that gap.</p>
 <a class="btn btn-o" href="about.html">Our story</a></div></section>
@@ -345,7 +345,7 @@ function about() {
   const body = `
 <section class="ab-hero"><div class="wrap ab-hero-in"><div><p class="eyebrow">About Cannrise</p><h1>Growing better starts with better tools.</h1>
 <p class="lead">Cannrise started with a simple frustration: home gardeners were stuck choosing between flimsy consumer-grade tools that fall apart in a season, or professional agricultural equipment they had no real way to access. We decided to close that gap.</p></div>
-<div class="ab-hero-img">${img('P_about_gh', { base, eager: true, sizes: '(min-width:900px) 50vw, 100vw', alt: 'A parent and child checking seedlings on plant risers in a greenhouse', w: 960, h: 640 })}</div></div></section>
+<div class="ab-hero-img">${img('P_about_ido', { base, eager: true, sizes: '(min-width:900px) 50vw, 100vw', alt: 'Ido Livne of Cannrise tying up a young tree at the nursery', w: 960, h: 640 })}</div></div></section>
 
 <section class="wrap sec ab-cols">
 <div><span class="ab-n">01</span><h2>We set the standard first</h2><p>Rather than manufacturing products ourselves, we focus on understanding what serious home growers actually need, and then finding manufacturers around the world who already build products to that standard.</p></div>
