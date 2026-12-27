@@ -13,7 +13,7 @@ const CDN_K1 = 'https://cdn.shopify.com/s/files/1/0813/0795/9537/files/InstantGa
 // ---------- data (prices/IDs/weights pulled from Shopify Admin API 27-Dec-2026) ----------
 const P = [
   { slug: 'coco-grow-bags', name: 'Coco Coir Grow Bags', sub: '5-pack · pre-filled · 1 or 2 gallon', cat: 'bags',
-    rating: [4.3, 41], card: 'p3_00', alt: 'C_basil',
+    rating: [4.3, 45], card: 'p3_00', alt: 'C_basil',
     gallery: ['cut_coco_kit', 'p3_00', 'C_basil', 'C_hero', 'C_step1', 'C_step2', 'C_step3', 'p3_01', 'p3_02'],
     opt: 'Bag size',
     variants: [
@@ -29,7 +29,7 @@ const P = [
       ['Shipping', 'Flat $5.99 in the US. Free on orders $99+ or 4+ coco packs.']] },
 
   { slug: 'anchor-plant-ties', name: 'Anchor Rubber Plant Ties', sub: 'Tool-free loop & anchor · 5 sizes', cat: 'ties',
-    rating: [4.7, 103], card: 'p0_00', alt: 'B_done1',
+    rating: [4.6, 107], card: 'p0_00', alt: 'B_done1',
     gallery: ['p0_00', 'B_done1', 'B_wrap1', 'B_lock2', 'B_macro', 'p0_01', 'p0_02', 'p0_03'],
     opt: 'Loop size',
     variants: [
@@ -47,7 +47,7 @@ const P = [
       ['Shipping', 'Flat $5.99 in the US. Free on orders $99+.']] },
 
   { slug: 'plant-riser', name: 'Plant Riser · Square Panel', sub: 'Lift pots off the floor · black or white', cat: 'risers',
-    rating: [4.0, 41], card: 'p1_08', alt: 'L_bag_on_riser',
+    rating: [4.4, 203], card: 'p1_08', alt: 'L_bag_on_riser',
     gallery: ['p1_08', 'L_bag_on_riser', 'S_bag_on_panel2', 'cut_sq_three', 'p1_00', 'p1_01', 'p1_02', 'p1_06'],
     opt: 'Pack',
     variants: [
@@ -66,7 +66,7 @@ const P = [
       ['Shipping', 'Flat $5.99 in the US. Free on orders $99+.']] },
 
   { slug: 'plant-riser-connector', name: 'Plant Riser · Connector Panel', sub: 'Long panels that link under a whole row', cat: 'risers',
-    card: 'p2_00', alt: 'M_planters',
+    rating: [4.0, 41], card: 'p2_00', alt: 'M_planters',
     gallery: ['p2_00', 'M_planters', 'p2_01', 'p2_02', 'p2_03', 'p2_05', 'p2_06'],
     opt: 'Pack',
     variants: [
@@ -107,6 +107,54 @@ const P = [
 // Connector variant IDs above were placeholders: real ones are on the modular product.
 const MODULAR = { mod5: '48654575796465', mod7: '48654575829233', mod10: '48654575862001' };
 P.find(p => p.slug === 'plant-riser-connector').variants.forEach(v => v.id = MODULAR[v.alias]);
+
+// ---------- reviews: from Clients/Cannrise/reviews-dec26/data (reviews.json + public.json, pulled 16-Dec-2026) ----------
+// Quotes are verbatim excerpts ("…" = cut). Verified purchases only. No load numbers, no lifespan numbers (brand rules).
+const REV = {
+  'anchor-plant-ties': {
+    hist: [76, 13, 9, 2, 0],
+    aspects: [['Quality', 10], ['Easy to use', 8], ['Works as described', 7], ['Secure hold', 6], ['Durable', 5], ['Reusable', 5]],
+    quotes: [
+      { s: 5, t: 'Tough enough for high-UV conditions and gentle on tender vines!', q: 'These rubber vine ties have quickly become an essential everyday tool on the property… They don’t cut into, rub, or girdle the vines or tender new shoots… These hold up significantly better than most other rubber products I’ve tried, retaining their elasticity and strength season after season.', a: 'Jodi H.', w: 'Vineyard manager, New Mexico', d: 'Sep 2026' },
+      { s: 5, t: 'Perfect for securing lights', q: 'So easy to use and I love that they are reusable! I have this arch up from October through March. These bands work perfectly for securing color-changing lights to the poles.', a: 'Mac M.', d: 'Oct 2026' },
+      { s: 5, q: 'I am loving these for our grape vines! They are stretchy enough but give nice tight hold. Easy to use.', a: 'Verified buyer' },
+      { s: 5, q: 'These work great. Reusable, gentle on plants. You can link more than one together, if you need a longer tie.', a: 'Verified buyer' },
+      { s: 5, q: 'Bought a Peggy Martin rose and these were a breeze to hold her many branches with.', a: 'Verified buyer' }] },
+  'plant-riser': {
+    hist: [73, 12, 8, 2, 5],
+    aspects: [['Sturdy', 24], ['Quality', 20], ['Works as described', 17], ['Value for money', 11], ['Keeps plants in place', 10], ['Drainage', 7]],
+    quotes: [
+      { s: 5, t: 'Grow bags? Pots on wood or ceramic patio or deck?', q: 'UPDATE: 2 seasons later. These are still my fave plant risers and I try a lot of plant stuff… These keep the plants well drained, even heavy ones, and keep the deck clean.', a: 'Verified buyer', d: 'Apr 2024' },
+      { s: 5, t: 'Garden Girl!', q: 'These worked perfectly under my 10 gallon grow bags!! Just hard to find them in stock!', a: 'Miko', d: 'Dec 2026' },
+      { s: 5, t: 'Sturdy AND durable!', q: 'Very sturdy and durable… I’ve had them for a month now and they’ve held up to the 90 degree summer weather in Southern California. I needed these for my grow bags to provide some air circulation at the base.', a: 'Jeff X.', w: 'Southern California', d: 'Aug 2026' },
+      { s: 5, t: 'Works well in grow tents', q: 'The product is exactly as described and it feels rather solid. It works great in a grow tent where round [stands] do not fit so well due the right angle corners.', a: 'Josh', d: 'Mar 2025' },
+      { s: 5, t: 'Just what I needed!', q: 'Nice and sturdy. I bought them for elevating my flower pots off the patio so they would have better drainage, which has worked out perfectly.', a: 'Judy L.', d: 'Dec 2025' },
+      { s: 5, q: 'I bought cheap risers on temu. I was sorry. Spend the money for these. They are sturdy.', a: 'Verified buyer' },
+      { s: 5, q: 'Bought these to go under my plant bags. They fit and work like a charm. No need to be as concerned about root rot with these.', a: 'Verified buyer' }] },
+};
+// Home picks: [product slug, quote index]
+const HOME_Q = [['anchor-plant-ties', 0], ['plant-riser', 1], ['plant-riser', 0], ['anchor-plant-ties', 1], ['plant-riser', 2], ['anchor-plant-ties', 2]];
+// Real photos (brand shoot + real use; image set built from real photos only, no AI plates)
+const REAL = [['L_deck_wide', 'Risers under grow bags on a backyard deck'], ['C_pep', 'Peppers in a 2-gallon coco grow bag'], ['L_gh_tomato', 'Tomatoes on risers in the greenhouse'],
+  ['B_stake', 'Anchor tie holding a stem to a bamboo stake'], ['L_bags_flowers', 'Flower bags lifted off the deck'], ['C_flow', 'Flowers in a coco grow bag'], ['L_entry_bags', 'Grow bags by the front door'], ['B_done2', 'Plant tie, locked and done']];
+
+function quoteCard(x, product) {
+  return `<figure class="rv"><div class="rv-s" aria-label="${x.s} out of 5 stars">${'★'.repeat(x.s)}${'☆'.repeat(5 - x.s)}</div>${x.t ? `<b class="rv-t">${esc(x.t)}</b>` : ''}
+<blockquote>“${esc(x.q)}”</blockquote><figcaption><span>${esc(x.a)}${x.w ? ` · ${esc(x.w)}` : ''}</span><small>Verified purchase${x.d ? ' · ' + x.d : ''}${product ? ' · ' + esc(product) : ''}</small></figcaption></figure>`;
+}
+function reviewsBlock(p) {
+  const R = REV[p.slug];
+  if (!p.rating) return '';
+  const head = `<div class="rv-sum"><div class="rv-big"><b>${p.rating[0].toFixed(1)}</b>${stars(p.rating).replace(/>\d\.\d <small>\(\d+\)<\/small>/, '>')}<small>${p.rating[1]} verified ratings</small></div>
+${R ? `<ul class="hist">${R.hist.map((h, i) => `<li><span>${5 - i}★</span><i><em style="width:${h}%"></em></i><small>${h}%</small></li>`).join('')}</ul>` : ''}
+${R ? `<div class="aspects"><span class="lbl">Most mentioned</span>${R.aspects.map(a => `<span class="chip">${a[0]} <small>${a[1]}</small></span>`).join('')}</div>` : ''}</div>`;
+  const body = R ? `<div class="rv-grid">${R.quotes.map(q => quoteCard(q)).join('')}</div>` : `<p class="rv-none">Written reviews for this product are on their way. The rating above is from verified buyers.</p>`;
+  return `<section class="wrap sec" id="reviews" aria-labelledby="rv-h"><div class="sec-hd"><h2 id="rv-h" class="h2">What growers say</h2></div>${head}${body}</section>`;
+}
+function realStrip(base) {
+  return `<section class="sec real" aria-labelledby="real-h"><div class="wrap"><div class="sec-hd"><h2 id="real-h" class="h2">Real gardens. Real photos.</h2><p>No renders. Our products, in use.</p></div></div>
+<ul class="real-track">${REAL.map(([k, c]) => `<li><figure>${img(k, { base, sizes: '(min-width:900px) 24vw, 70vw', alt: c })}<figcaption>${esc(c)}</figcaption></figure></li>`).join('')}</ul></section>`;
+}
 
 const money = n => '$' + n.toFixed(2);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -180,7 +228,7 @@ function home() {
 <h1>Open. Water. Plant.</h1>
 <p class="lead">Pre-filled coco grow bags, plant risers and tool-free plant ties. Everything a balcony garden needs, nothing it doesn’t.</p>
 <div class="cta"><a class="btn btn-lg" href="#kits">Shop garden kits</a><a class="btn btn-lg btn-o" href="p/coco-grow-bags.html">Shop grow bags</a></div>
-<p class="trust-line">${stars([4.7, 103])} on our plant ties · 30-day returns</p></div>
+<p class="trust-line">${stars([4.6, 107])} on our plant ties · 30-day returns</p></div>
 <div class="hero-img">${img('C_basil', { base, eager: true, sizes: '(min-width:900px) 50vw, 100vw', alt: 'Basil growing in a Cannrise coco grow bag on a plant riser', w: 960, h: 960 })}</div>
 </div></section>
 
@@ -198,12 +246,16 @@ function home() {
 <section class="wrap sec" aria-labelledby="best-h"><div class="sec-hd"><h2 id="best-h" class="h2">Best sellers</h2></div>
 <div class="grid g4">${['coco-grow-bags', 'anchor-plant-ties', 'plant-riser', 'plant-riser-connector'].map(s => card(by(s), base, 0)).join('')}</div></section>
 
+<section class="wrap sec" id="reviews" aria-labelledby="rv-h"><div class="sec-hd"><h2 id="rv-h" class="h2">What growers say</h2><p class="rv-agg">${stars([4.6, 107])} plant ties <span class="dot">·</span> ${stars([4.4, 203])} plant risers</p></div>
+<div class="rv-grid">${HOME_Q.map(([sl, i]) => quoteCard(REV[sl].quotes[i], P.find(p => p.slug === sl).name)).join('')}</div></section>
+${realStrip(base)}
+
 <section class="band-dark"><div class="wrap sec steps-wrap"><h2 class="h2">From box to planted in 5 minutes</h2>
 <ol class="steps"><li><b>Open</b>Each bag arrives with a compressed brick of coco coir inside.</li><li><b>Water</b>Pour water straight in. No bucket, no soaking overnight.</li><li><b>Plant</b>The coir expands and fills the bag. Level it off and plant.</li></ol>
 <a class="btn btn-lg btn-lime" href="p/coco-grow-bags.html">Get grow bags</a></div></section>
 
 <section class="wrap sec"><div class="trust">
-<div><b>${stars([4.7, 103])}</b>Anchor plant ties</div><div><b>${stars([4.3, 41])}</b>Coco grow bags</div>
+<div><b>${stars([4.6, 107])}</b>Anchor plant ties</div><div><b>${stars([4.4, 203])}</b>Plant risers</div>
 <div><b>30-day returns</b>Not happy? Send it back.</div><div><b>Real people</b>support@cannrise.com</div></div></section>
 
 <section class="wrap sec faq-wrap"><div><h2 class="h2">Questions, answered</h2>
@@ -234,7 +286,7 @@ ${isCoco ? '<p class="nudge" data-nudge>Add 3 more packs and shipping is free.</
 <section class="wrap pdp">
 <div class="gal"><ul class="gal-track" data-gal>${slides}</ul>${gal && gal.length > 1 ? `<div class="gal-dots">${gal.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</div>
 <div class="buy" data-buy data-base="${base}">
-<h1 class="pdp-t">${esc(p.name)}</h1>${stars(p.rating)}
+<h1 class="pdp-t">${esc(p.name)}</h1>${p.rating ? `<a href="#reviews" class="to-rv">${stars(p.rating)}</a>` : ''}
 <p class="pdp-price"><span data-price>${money(v.price)}</span>${v.compare ? ` <s data-compare>${money(v.compare)}</s> <span class="save">Save ${money(v.compare - v.price)}</span>` : ' <s data-compare hidden></s>'}</p>
 <p class="pdp-lead">${esc(p.lead)}</p>
 ${opts}${qty}
@@ -245,6 +297,7 @@ ${opts}${qty}
 ${p.acc.map((a, i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(a[0])}</summary><p>${esc(a[1])}</p></details>`).join('')}
 ${kitUp && kitUp.slug !== p.slug ? `<a class="upsell" href="${kitUp.slug}.html"><span><b>Complete the set: ${esc(kitUp.name)}</b>${esc(kitUp.sub)} · ${money(kitUp.variants[0].price)} <s>${money(kitUp.variants[0].compare)}</s></span><i>→</i></a>` : ''}
 </div></section>
+${reviewsBlock(p)}
 <section class="wrap sec"><div class="sec-hd"><h2 class="h2">You may also like</h2></div><div class="grid g4">${related.map(x => card(x, base, 1)).join('')}</div></section>
 <div class="sticky" data-sticky hidden><div class="wrap sticky-in"><span><b>${esc(p.name)}</b><small data-sprice>${money(v.price)}</small></span><button class="btn" data-atc>Add to cart</button></div></div>`;
   return page({ title: `${p.name} · Cannrise`, desc: p.lead, depth: 1, body });
