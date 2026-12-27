@@ -171,7 +171,7 @@ function videoBlock(p) {
   const list = (PV[p.slug] || []).map(k => V[k]);
   if (!list.length) return '';
   const vb = '../../wow/assets/video/';
-  const cards = list.map(v => `<figure class="vid${v.vert ? ' vert' : ''}"><div class="vid-box"><video muted loop playsinline preload="none" poster="../v/${v.f}.webp" data-v${v.sound ? ` data-sound="${vb}${v.sound}.mp4"` : ''}>${v.sound ? '' : `<source src="${vb}${v.f}.webm" type="video/webm">`}<source src="${vb}${v.sound ? v.sound : v.f}.mp4" type="video/mp4"></video>
+  const cards = list.map(v => `<figure class="vid${v.vert ? ' vert' : ''}"><div class="vid-box"><video muted loop playsinline preload="none" poster="../v/${v.f}.webp" data-v${v.sound ? ` data-sound="${vb}${v.sound}.mp4"` : ''}><source src="${vb}${v.sound ? v.sound : v.f}.mp4" type="video/mp4"></video>
 <button class="vid-play" type="button" aria-label="Play video"></button>${v.sound ? '<button class="vid-snd" type="button" aria-pressed="false" aria-label="Turn sound on">🔇</button>' : ''}</div>
 <figcaption><b>${esc(v.t)}</b>${esc(v.c)}</figcaption></figure>`).join('');
   return `<section class="wrap sec vids" aria-labelledby="vid-h"><div class="sec-hd"><h2 id="vid-h" class="h2">See it in action</h2><p>Real footage, no renders.</p></div><div class="vid-grid n${list.length}">${cards}</div></section>`;
