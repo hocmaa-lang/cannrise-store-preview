@@ -156,6 +156,27 @@ function realStrip(base) {
 <ul class="real-track">${REAL.map(([k, c]) => `<li><figure>${img(k, { base, sizes: '(min-width:900px) 24vw, 70vw', alt: c })}<figcaption>${esc(c)}</figcaption></figure></li>`).join('')}</ul></section>`;
 }
 
+
+// ---------- videos (real footage; files live in ../wow/assets/video, posters in clean/v) ----------
+const V = {
+  coco: { f: 'coco', t: 'Open, water, plant', c: 'Coir expands in the bag, then straight to planting', vert: false },
+  real_coco: { f: 'real_coco', t: 'Planting a seedling, unedited', c: 'Real footage from a grower’s yard', vert: true, sound: 'real_coco_sound' },
+  risers: { f: 'risers', t: 'Lifted off the deck', c: 'Grow bags, pots and planters on risers', vert: false },
+  real_riser: { f: 'real_riser', t: 'Watch it drain', c: 'Real footage: watered on a deck, water runs out under the riser', vert: true, sound: 'real_riser_sound' },
+  ties: { f: 'ties', t: 'Wrap, hook, done', c: 'Tying a stem to a stake in seconds', vert: false },
+};
+const PV = { 'coco-grow-bags': ['coco', 'real_coco'], 'plant-riser': ['risers', 'real_riser'], 'plant-riser-connector': ['risers', 'real_riser'],
+  'anchor-plant-ties': ['ties'], 'tie-and-train-kit': ['ties'], 'instant-garden-kit': ['coco', 'ties'], 'balcony-garden-kit': ['risers', 'coco'] };
+function videoBlock(p) {
+  const list = (PV[p.slug] || []).map(k => V[k]);
+  if (!list.length) return '';
+  const vb = '../../wow/assets/video/';
+  const cards = list.map(v => `<figure class="vid${v.vert ? ' vert' : ''}"><div class="vid-box"><video muted loop playsinline preload="none" poster="../v/${v.f}.webp" data-v${v.sound ? ` data-sound="${vb}${v.sound}.mp4"` : ''}>${v.sound ? '' : `<source src="${vb}${v.f}.webm" type="video/webm">`}<source src="${vb}${v.sound ? v.sound : v.f}.mp4" type="video/mp4"></video>
+<button class="vid-play" type="button" aria-label="Play video"></button>${v.sound ? '<button class="vid-snd" type="button" aria-pressed="false" aria-label="Turn sound on">🔇</button>' : ''}</div>
+<figcaption><b>${esc(v.t)}</b>${esc(v.c)}</figcaption></figure>`).join('');
+  return `<section class="wrap sec vids" aria-labelledby="vid-h"><div class="sec-hd"><h2 id="vid-h" class="h2">See it in action</h2><p>Real footage, no renders.</p></div><div class="vid-grid n${list.length}">${cards}</div></section>`;
+}
+
 const money = n => '$' + n.toFixed(2);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -297,6 +318,7 @@ ${opts}${qty}
 ${p.acc.map((a, i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(a[0])}</summary><p>${esc(a[1])}</p></details>`).join('')}
 ${kitUp && kitUp.slug !== p.slug ? `<a class="upsell" href="${kitUp.slug}.html"><span><b>Complete the set: ${esc(kitUp.name)}</b>${esc(kitUp.sub)} · ${money(kitUp.variants[0].price)} <s>${money(kitUp.variants[0].compare)}</s></span><i>→</i></a>` : ''}
 </div></section>
+${videoBlock(p)}
 ${reviewsBlock(p)}
 <section class="wrap sec"><div class="sec-hd"><h2 class="h2">You may also like</h2></div><div class="grid g4">${related.map(x => card(x, base, 1)).join('')}</div></section>
 <div class="sticky" data-sticky hidden><div class="wrap sticky-in"><span><b>${esc(p.name)}</b><small data-sprice>${money(v.price)}</small></span><button class="btn" data-atc>Add to cart</button></div></div>`;
